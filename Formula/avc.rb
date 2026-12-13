@@ -1,8 +1,8 @@
 class Avc < Formula
   desc "Agent View Controller — visual layer for CLI coding agents"
   homepage "https://github.com/study8677/Agent_View_Controller-AVC"
-  license "Apache-2.0"
   version "0.5.0"
+  license "Apache-2.0"
 
   # Pre-built binaries from goreleaser. No Go required at install time —
   # the formula just downloads the right tarball for the local arch and
@@ -82,6 +82,6 @@ class Avc < Formula
 
     # Skill file should be discoverable in share/ so `avc install-skill`
     # and the caveats hints both have something to copy.
-    assert_predicate share/"avc/SKILL.md", :exist?
+    assert_path_exists share/"avc/SKILL.md"
   end
 end
