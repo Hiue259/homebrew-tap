@@ -4,6 +4,12 @@ class Avc < Formula
   version "0.5.0"
   license "Apache-2.0"
 
+  # `brew install --HEAD study8677/tap/avc` still builds from source for
+  # contributors testing pre-release changes.
+  head "https://github.com/study8677/Agent_View_Controller-AVC.git", branch: "main" do
+    depends_on "go" => :build
+  end
+
   # Pre-built binaries from goreleaser. No Go required at install time —
   # the formula just downloads the right tarball for the local arch and
   # drops the binary in $HOMEBREW_PREFIX/bin. ~3MB tarball, ~3MB unpacked.
@@ -16,12 +22,6 @@ class Avc < Formula
       url "https://github.com/study8677/Agent_View_Controller-AVC/releases/download/v0.5.0/avc_0.5.0_darwin_amd64.tar.gz"
       sha256 "b28c8459bac95337c58ed00002a1ea3d8e2df4c924b2ec810af44b121d61a74c"
     end
-  end
-
-  # `brew install --HEAD study8677/tap/avc` still builds from source for
-  # contributors testing pre-release changes.
-  head "https://github.com/study8677/Agent_View_Controller-AVC.git", branch: "main" do
-    depends_on "go" => :build
   end
 
   def install
