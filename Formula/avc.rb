@@ -2,19 +2,19 @@ class Avc < Formula
   desc "Agent View Controller — visual layer for CLI coding agents"
   homepage "https://github.com/study8677/Agent_View_Controller-AVC"
   license "Apache-2.0"
-  version "0.4.0"
+  version "0.5.0"
 
   # Pre-built binaries from goreleaser. No Go required at install time —
   # the formula just downloads the right tarball for the local arch and
   # drops the binary in $HOMEBREW_PREFIX/bin. ~3MB tarball, ~3MB unpacked.
   on_macos do
     on_arm do
-      url "https://github.com/study8677/Agent_View_Controller-AVC/releases/download/v0.4.0/avc_0.4.0_darwin_arm64.tar.gz"
-      sha256 "e95fc2cff8a36da0475ffc5bd2862e73028f9e30886ac5d83dbe1fd4a92f156d"
+      url "https://github.com/study8677/Agent_View_Controller-AVC/releases/download/v0.5.0/avc_0.5.0_darwin_arm64.tar.gz"
+      sha256 "cb9ec810e66d86f7a8ceddb460a554d49e77801a50ad198cff6a375381dcba18"
     end
     on_intel do
-      url "https://github.com/study8677/Agent_View_Controller-AVC/releases/download/v0.4.0/avc_0.4.0_darwin_amd64.tar.gz"
-      sha256 "756ac0dec8bbf583dbd838182952b726a92b0a9b279bc8ac68be2969267eec88"
+      url "https://github.com/study8677/Agent_View_Controller-AVC/releases/download/v0.5.0/avc_0.5.0_darwin_amd64.tar.gz"
+      sha256 "b28c8459bac95337c58ed00002a1ea3d8e2df4c924b2ec810af44b121d61a74c"
     end
   end
 
@@ -46,10 +46,12 @@ class Avc < Formula
       directory. The agent then auto-detects when to pipe plans / graphs
       through `avc`.
 
-      Try the plan view:
-        echo '{"view":"plan","title":"Hello AVC","data":{"steps":[{"id":1,"label":"It works!","status":"pending"}]}}' | avc --no-threshold
+      Try the built-in demos:
+        avc demo
+        avc demo graph
 
-      Or the graph view:
+      Or pipe custom plan / graph JSON:
+        echo '{"view":"plan","title":"Hello AVC","data":{"steps":[{"id":1,"label":"It works!","status":"pending"}]}}' | avc --no-threshold
         echo '{"view":"graph","title":"Hello","data":{"nodes":[{"id":"a","label":"A","type":"service"},{"id":"b","label":"B","type":"database"}],"edges":[{"from":"a","to":"b","label":"SQL"}]}}' | avc --no-threshold
     EOS
   end
@@ -57,6 +59,10 @@ class Avc < Formula
   test do
     # --version proves the binary is for the right release.
     assert_match version.to_s, shell_output("#{bin}/avc --version")
+
+    # Built-in demo payloads work offline from any working directory.
+    assert_match '"view": "plan"', shell_output("#{bin}/avc demo --print")
+    assert_match '"view": "graph"', shell_output("#{bin}/avc demo --print graph")
 
     # Pass-through path: small JSON with explicit token_count under the
     # default threshold (3000) should exit 0 and echo the input back.
